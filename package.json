@@ -1,0 +1,11 @@
+{
+  "name": "shubh-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/run.mjs"
+  },
+  "devDependencies": { "wrangler": "^4.45.0" }
+}
