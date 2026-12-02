@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shubh | Developer, gamer and dreamer</title><meta name="description" content="Portfolio of Shubh: projects, tools and skills."><meta name="theme-color" content="#7c4dff">
+<meta property="og:title" content="Shubh | Developer, gamer and dreamer"><meta property="og:description" content="Portfolio of Shubh: projects, tools and skills."><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>try{var t=localStorage.getItem('shubh-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head><body>
+<div class="bg" aria-hidden="true">
+  <svg style="left:-80px;top:-60px;width:min(36vw,620px)" viewBox="0 0 600 460"><defs><linearGradient id="tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c9bff"/></linearGradient></defs><path d="M0 0H470C420 40 360 40 330 110C300 180 330 240 220 300C130 350 40 330 0 420Z" fill="url(#tl)" opacity=".55"/><path d="M0 0H300C250 60 220 90 160 140C100 190 60 200 0 270Z" fill="#8b6cff" opacity=".5"/></svg>
+  <svg style="right:-60px;bottom:-40px;width:min(40vw,700px)" viewBox="0 0 700 300"><path d="M700 0C650 40 600 20 540 80C470 150 380 120 300 190C230 250 100 230 0 300H700Z" fill="#7ca7ff" opacity=".4"/><path d="M700 80C640 110 590 100 520 160C450 220 330 210 250 300H700Z" fill="#a78bfa" opacity=".4"/></svg>
+  <svg style="left:-60px;bottom:-30px;width:min(38vw,680px)" viewBox="0 0 700 220"><path d="M0 60C80 20 180 60 280 90C400 130 500 100 700 220H0Z" fill="#b9a6ff" opacity=".4"/></svg>
+</div>
+
+<div class="wrap">
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="/" aria-label="Shubh home">
+      <svg width="48" height="40" viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#4fa0ff"/></linearGradient></defs><path d="M14 3 2 20l12 17h8L11 20 22 3Z" fill="url(#lg)"/><path d="M34 3l12 17-12 17h-8l11-17L26 3Z" fill="url(#lg)"/><path d="M27 6 20 34h-5L22 6Z" fill="#fff" opacity=".9"/></svg>
+      Shubh
+    </a>
+    <ul id="links">
+      <li><a class="active" href="/"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Home</a></li>
+      <li><a href="/about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>About</a></li>
+      <li><a href="/projects"><svg viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></svg>Projects</a></li>
+      <li><a href="/skills"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>Skills</a></li>
+      <li><a href="/contact"><svg viewBox="0 0 24 24"><path d="m21 3-9 18-2.5-7.5L3 11Z"/><path d="m21 3-11.5 10.5"/></svg>Contact</a></li>
+    </ul>
+  </nav>
+  <div class="theme" role="group" aria-label="Theme">
+    <button id="tLight" aria-label="Light theme" aria-pressed="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="#ffc83d"/><g stroke="#ffb020" stroke-width="2.6" stroke-linecap="round"><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2 2M23.2 23.2l2 2M25.2 6.8l-2 2M8.8 23.2l-2 2"/></g></svg></button>
+    <button id="tDark" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M22 4a12 12 0 1 0 6 20A10 10 0 0 1 22 4Z" fill="#2b1f6b" stroke="#6a4fe0" stroke-width="1.5"/></svg></button>
+  </div>
+</header>
+<nav class="navlinks" id="mlinks" aria-label="Mobile">
+  <a class="active" href="/"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Home</a>
+  <a href="/about"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>About</a>
+  <a href="/projects"><svg viewBox="0 0 24 24"><path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/></svg>Projects</a>
+  <a href="/skills"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9Z"/></svg>Skills</a>
+  <a href="/contact"><svg viewBox="0 0 24 24"><path d="m21 3-9 18-2.5-7.5L3 11Z"/><path d="m21 3-11.5 10.5"/></svg>Contact</a>
+</nav>
+<main id="home">
+<section class="hero">
+  <div class="copy">
+    <span class="chip"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.200 5.900 20.600l1.400-6.800L2.200 9.100l6.900-.8Z" fill="#ffb92e"/></svg> Welcome to my world! <span class="dot"></span></span>
+    <h1>Hey, I'm <em>Shubh</em>
+      <svg class="under" viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ug" x1="0" x2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#c05cf0"/></linearGradient></defs><path d="M3 15C60 6 150 4 297 7" fill="none" stroke="url(#ug)" stroke-width="4.5" stroke-linecap="round"/></svg>
+      <svg class="sparkle" viewBox="0 0 60 56" aria-hidden="true"><g stroke="#5b8cff" stroke-width="5" stroke-linecap="round"><path d="M10 6 14 22"/><path d="M34 14 54 3"/><path d="M40 32 58 31"/></g></svg>
+    </h1>
+    <p>A <b>passionate developer</b>, gamer and dreamer.<br><b>Building</b> cool things, one line at a time <svg class="ico spark" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3c.6 4.200 2.800 6.400 7 7-4.200.6-6.400 2.800-7 7-.6-4.200-2.800-6.400-7-7 4.200-.6 6.400-2.800 7-7Z" fill="#ffb92e"/><path d="M19 14c.3 2 1.200 2.900 3 3.200-1.800.3-2.700 1.200-3 3.200-.3-2-1.200-2.900-3-3.200 1.800-.3 2.700-1.200 3-3.200Z" fill="#a78bfa"/></svg></p>
+    <div class="cta">
+      <a class="btn primary" href="/projects">Explore My Work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" data-link="github" href="https://github.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="32" height="32"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5Z"/></svg>GitHub</a>
+    </div>
+    <div class="social">
+      <a data-link="github" href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path fill="#111" d="M12 .5a11.500 11.500 0 0 0-3.600 22.400c.6.100.8-.3.8-.6v-2c-3.200.7-3.900-1.500-3.900-1.500-.5-1.300-1.300-1.700-1.300-1.700-1-.7.1-.7.1-.7 1.200.1 1.800 1.200 1.800 1.200 1 1.800 2.700 1.300 3.400 1 .1-.8.4-1.300.7-1.600-2.600-.3-5.300-1.300-5.300-5.700 0-1.300.5-2.300 1.200-3.100-.1-.3-.5-1.500.1-3.100 0 0 1-.3 3.200 1.200a11 11 0 0 1 5.800 0c2.200-1.500 3.200-1.200 3.200-1.200.6 1.600.2 2.800.1 3.100.8.800 1.200 1.800 1.200 3.100 0 4.400-2.700 5.400-5.300 5.700.4.400.8 1.100.8 2.200v3.200c0 .3.2.7.8.6A11.500 11.500 0 0 0 12 .5Z"/></svg></a>
+      <a data-link="telegram" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path fill="#2ca5e0" d="M21.500 3.200 2.600 10.500c-1.300.5-1.300 1.300-.2 1.600l4.800 1.500 1.800 5.600c.2.600.1.800.7.800.5 0 .7-.2 1-.5l2.300-2.200 4.800 3.500c.9.500 1.500.2 1.700-.8l3.100-14.900c.3-1.300-.5-1.900-1.600-1.400ZM8.400 13.200l9.600-6c.5-.3.900-.1.5.2l-7.900 7.100-.3 3.300Z"/></svg></a>
+    </div>
+  </div>
+
+  <div class="art" aria-label="Illustration of Shubh petting a cat">
+  <svg viewBox="690 45 990 615" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Boy in a black hoodie petting a cat">
+<defs>
+<linearGradient id="sign" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset="1" stop-color="#5cc0ff"/></linearGradient>
+<linearGradient id="planet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a48cff"/><stop offset="1" stop-color="#6a4fe0"/></linearGradient>
+<linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211c3c"/><stop offset="1" stop-color="#121022"/></linearGradient>
+<linearGradient id="blobg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--blob)"/><stop offset="1" stop-color="var(--blob2)"/></linearGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.500" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<symbol id="star" viewBox="-10 -10 20 20"><path d="M0-10Q1.500-1.500 10 0 1.500 1.500 0 10-1.500 1.500-10 0-1.500-1.500 0-10Z"/></symbol>
+</defs>
+
+<!-- backdrop -->
+<path d="M840 270C830 220 880 180 960 170C1040 160 1090 140 1170 150C1290 160 1420 200 1440 330C1455 440 1440 560 1380 600H820C700 600 700 520 760 470C800 435 850 340 840 270Z" fill="url(#blobg)" opacity=".8"/>
+<path d="M1300 300C1380 250 1470 300 1480 380 1490 470 1440 560 1400 600H1280Z" fill="var(--blob2)" opacity=".5"/>
+<ellipse cx="1060" cy="600" rx="345" ry="10" fill="#6d4fd8" opacity=".6"/>
+<path d="M1330 585H1680V620H1400Z" fill="var(--blob2)" opacity=".6"/>
+
+<!-- sparkles -->
+<use href="#star" x="1338" y="55" width="40" height="40" fill="#4a40d8" class="twinkle"/>
+<use href="#star" x="1588" y="208" width="26" height="26" fill="#5b52e8" class="twinkle"/>
+<use href="#star" x="783" y="345" width="26" height="26" fill="#5b52e8" class="twinkle"/>
+<use href="#star" x="651" y="545" width="22" height="22" fill="#42b0f5" class="twinkle"/>
+<use href="#star" x="667" y="518" width="16" height="16" fill="#69bff8" class="twinkle"/>
+
+<!-- floating doodles -->
+<g fill="none" stroke="#5446d6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" class="float2">
+<path d="M925 190 921 155 937 170 953 142 968 170 985 150 978 190Z"/><path d="M928 198 975 196" />
+<path d="M1260 117 1270 124 1263 135 1254 128Z" stroke-width="2.500"/>
+<path d="M1286 128 1292 131 1289 137 1283 134Z" fill="#5446d6" stroke-width="2"/>
+<path d="M980 330C962 312 966 292 980 292 987 292 990 298 990 298S993 292 1000 292C1014 292 1016 312 998 328 992 332 987 326 980 330Z" transform="translate(-1,2)"/>
+</g>
+<g transform="translate(1328,216) rotate(-4)"><g class="float">
+<path d="M-34-30H34Q44-30 44-20V14Q44 24 34 24H8L-26 44-18 24H-34Q-44 24-44 14V-20Q-44-30-34-30Z" fill="var(--bg)" stroke="#5446d6" stroke-width="3.500" stroke-linejoin="round"/>
+<path d="M0 12C-16 0-14-14-4-14 0-14 0-10 0-10S0-14 4-14C14-14 16 0 0 12Z" transform="translate(0,-2)" fill="#7b6cf5" stroke="#5446d6" stroke-width="3"/>
+</g></g>
+<g transform="translate(1480,142)"><g class="float">
+<path d="M-60 40C-30 80 60 90 120 40S150-30 130-50" fill="none" stroke="#7a62e8" stroke-width="1.800" stroke-dasharray="5 6" opacity=".0"/>
+<path d="M-52 24C-20 56 50 60 110-6 135-34 150-60 150-70" fill="none" stroke="#7a62e8" stroke-width="1.800" stroke-dasharray="6 6" transform="translate(10,-10)"/>
+<circle r="33" fill="url(#planet)"/><path d="M-26 -14C-10 -24 14 -24 28 -10" stroke="#fff" stroke-opacity=".3" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse rx="62" ry="13" transform="rotate(-24)" fill="none" stroke="#a48cff" stroke-width="6"/>
+<path d="M-60 12A62 13 0 0 0 60-12" transform="rotate(-24) translate(0,0)" fill="none" stroke="none"/>
+</g></g>
+
+<!-- sign -->
+<g transform="translate(1452,334) rotate(-10)"><g class="float2">
+<rect x="-122" y="-84" width="245" height="168" rx="14" fill="url(#sign)"/>
+<rect x="-122" y="-84" width="245" height="168" rx="14" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+<path d="M-118-60C-60-70 40-76 118-70" stroke="#fff" stroke-opacity=".25" stroke-width="8" fill="none"/>
+<text x="0" y="-18" text-anchor="middle" fill="#fff" font-family="Caveat,cursive" font-size="25" font-weight="600">Dream • Code • Create</text>
+<g fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M-14 12-36 32-14 52"/><path d="M14 12 36 32 14 52"/><path d="M6 10-6 54"/></g>
+<path d="M-48 68C0 60 40 58 76 58" stroke="#fff" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g></g>
+
+<!-- plant -->
+<g transform="translate(1623,350)">
+<path d="M-2 78 4 120H50L56 78Z" fill="#7a63e6"/><rect x="-10" y="70" width="74" height="14" rx="5" fill="#9985f2"/>
+<path d="M27 72C26 50 26 30 30 6" stroke="#4237b8" stroke-width="4" fill="none"/>
+<path d="M28 56C6 56 0 32 10 12 30 22 34 42 28 56Z" fill="#5b4fe0"/><path d="M31 44C54 42 66 20 58-2 38 8 30 28 31 44Z" fill="#7a5cff"/><path d="M28 70C12 74-2 62-4 48 14 46 26 56 28 70Z" fill="#4237b8"/>
+</g>
+
+<!-- books -->
+<g font-family="Outfit,sans-serif" font-size="17" font-weight="500" fill="#fff">
+<g transform="translate(1413,447)"><rect width="172" height="38" rx="6" fill="#262463"/><path d="M172 4 190 8 192 34 172 38Z" fill="#e4e2fb"/><path d="M178 8 188 10" stroke="#bbb6e8" stroke-width="2"/><rect x="0" y="0" width="172" height="5" rx="3" fill="#4a47a8"/><text x="18" y="27">Coding</text></g>
+<g transform="translate(1405,489)"><rect width="180" height="38" rx="6" fill="#23215c"/><path d="M180 4 198 8 200 34 180 38Z" fill="#e4e2fb"/><text x="22" y="26">Gaming</text></g>
+<g transform="translate(1399,530)"><rect width="188" height="38" rx="6" fill="#262463"/><path d="M188 4 206 8 208 34 188 38Z" fill="#e4e2fb"/><text x="18" y="26">Innovation</text></g>
+</g>
+<rect x="1390" y="566" width="230" height="26" rx="6" fill="var(--blob2)" opacity=".8"/>
+
+<!-- Shubh and cat (cut-out from supplied artwork) -->
+<image href="/shubh.webp" x="780" y="86" width="570" height="523" preserveAspectRatio="xMidYMid meet"/>
+</svg>
+
+  </div>
+</section>
+
+<section class="cards" id="highlights" aria-label="Highlights">
+  <article class="card">
+    <svg class="ic" viewBox="0 0 64 64"><defs><linearGradient id="r1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4f46e5"/></linearGradient></defs><path d="M36 6C48 8 58 14 58 14S58 30 44 42L26 40 20 28C22 18 28 10 36 6Z" fill="url(#r1)"/><circle cx="40" cy="22" r="6" fill="#dbe9ff" stroke="#fff" stroke-width="2"/><path d="M20 28 8 30 14 40 26 40ZM26 40 24 52 34 48 44 42Z" fill="#6d4fe0"/><path d="M14 44C8 46 8 54 6 58 12 56 20 56 22 50Z" fill="#c05cf0"/></svg>
+    <h3>Build &amp; Innovate</h3><p>Turning ideas into reality with code.</p>
+    <a class="go" href="/projects" aria-label="Build and innovate"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </article>
+  <article class="card">
+    <svg class="ic" viewBox="0 0 64 64" style="width:68px;height:58px"><path d="M14 16h36c8 0 12 10 14 24 1 8-2 12-8 12-5 0-7-4-11-8H20c-4 4-6 8-11 8-6 0-9-4-8-12C3 26 6 16 14 16Z" fill="#5b4fe0"/><g stroke="#fff" stroke-width="3.500" stroke-linecap="round"><path d="M16 28h12M22 22v12"/></g><circle cx="44" cy="25" r="2.600" fill="#fff"/><circle cx="50" cy="31" r="2.600" fill="#fff"/><circle cx="38" cy="31" r="2.600" fill="#fff"/><circle cx="44" cy="37" r="2.600" fill="#fff"/></svg>
+    <h3>Play &amp; Enjoy</h3><p>Gaming is not just a hobby, it's a lifestyle.</p>
+    <a class="go" href="/about" aria-label="Play and enjoy"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </article>
+  <article class="card">
+    <svg class="ic" viewBox="0 0 64 64"><defs><linearGradient id="b1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5cff"/><stop offset="1" stop-color="#5b4fe0"/></linearGradient></defs><path d="M34 2 10 36h16l-6 26 32-38H36Z" fill="url(#b1)"/></svg>
+    <h3>Learn &amp; Grow</h3><p>Always curious, always learning.</p>
+    <svg class="ghostart" viewBox="0 0 130 110" fill="currentColor"><rect x="10" y="70" width="22" height="40" rx="3"/><rect x="44" y="55" width="22" height="55" rx="3"/><path d="M20 60 70 30 100 40 112 8" stroke="currentColor" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+    <a class="go" href="/skills" aria-label="Learn and grow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </article>
+  <article class="card">
+    <svg class="ic" viewBox="0 0 64 64"><defs><linearGradient id="h1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4fd8"/><stop offset="1" stop-color="#d81ab8"/></linearGradient></defs><path d="M32 58C10 42 4 30 4 20 4 10 12 4 20 4c6 0 10 3 12 8 2-5 6-8 12-8 8 0 16 6 16 16 0 10-6 22-28 38Z" fill="url(#h1)"/><path d="M14 18C14 12 18 10 22 10" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+    <h3>Share &amp; Connect</h3><p>Let's build something great together.</p>
+    <svg class="ghostart" viewBox="0 0 130 110" fill="currentColor"><circle cx="85" cy="30" r="20"/><circle cx="40" cy="50" r="16"/><path d="M50 100c0-30 20-40 35-40s35 10 35 40ZM10 100c0-22 14-32 30-32s20 4 20 32Z"/></svg>
+    <a class="go" href="/contact" aria-label="Share and connect"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </article>
+</section>
+</main>
+<footer id="contact">
+  <div class="l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 7.500 7 11.500 12 4l5 7.500 4.500-4-1.800 11H4.300Z" fill="#ffb92e" stroke="#e59a10" stroke-width="1.200" stroke-linejoin="round"/></svg> <span>© 2026 Shubh. All rights reserved.</span> <a class="adminlink" href="/admin">Admin</a></div>
+  <div class="mid"><i></i>Keep Coding <svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M16 27C4 18 2 12 2 8c0-4 3-6 6-6 3 0 6 2 8 5 2-3 5-5 8-5 3 0 6 2 6 6 0 4-2 10-14 19Z" fill="none" stroke="currentColor" stroke-width="2.500" stroke-linejoin="round"/></svg><i></i></div>
+  <div class="r">Made with <svg class="ico" viewBox="0 0 24 24" aria-label="love" role="img"><path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13Z" fill="#ef2f3c"/></svg> for the community</div>
+</footer>
+</div>
+<script src="/app.js"></script>
+</body></html>

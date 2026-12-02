@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tool | Shubh</title><meta name="description" content="Open a tool."><meta name="theme-color" content="#7c4dff">
+<meta property="og:title" content="Tool | Shubh"><meta property="og:description" content="Open a tool."><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css">
+<script>try{var t=localStorage.getItem('shubh-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head><body class="viewer">
+<div class="vbar"><a class="back" href="/projects" aria-label="Back to tools"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<div class="info"><b id="vt">Loading…</b><small id="vd"></small></div>
+<a class="btn primary sm" id="vopen" href="#" target="_blank" rel="noopener" hidden>Open in new tab <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><div class="theme" role="group" aria-label="Theme">
+    <button id="tLight" aria-label="Light theme" aria-pressed="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="#ffc83d"/><g stroke="#ffb020" stroke-width="2.6" stroke-linecap="round"><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2 2M23.2 23.2l2 2M25.2 6.8l-2 2M8.8 23.2l-2 2"/></g></svg></button>
+    <button id="tDark" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M22 4a12 12 0 1 0 6 20A10 10 0 0 1 22 4Z" fill="#2b1f6b" stroke="#6a4fe0" stroke-width="1.5"/></svg></button>
+  </div></div>
+<div class="vnote" id="vnote" hidden>If this stays blank, the site does not allow being shown inside other pages. Use "Open in new tab".</div>
+<iframe id="frame" title="Tool" allow="fullscreen; gamepad; clipboard-write"></iframe>
+<script src="/app.js"></script><script src="/tool.js"></script></body></html>

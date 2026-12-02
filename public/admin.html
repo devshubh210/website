@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin | Shubh</title><meta name="description" content="Manage tools, skills and settings."><meta name="theme-color" content="#7c4dff">
+<meta property="og:title" content="Admin | Shubh"><meta property="og:description" content="Manage tools, skills and settings."><meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
+<script>try{var t=localStorage.getItem('shubh-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head><body class="admin">
+<div class="bg" aria-hidden="true">
+  <svg style="left:-80px;top:-60px;width:min(36vw,620px)" viewBox="0 0 600 460"><defs><linearGradient id="tl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#7c9bff"/></linearGradient></defs><path d="M0 0H470C420 40 360 40 330 110C300 180 330 240 220 300C130 350 40 330 0 420Z" fill="url(#tl)" opacity=".55"/><path d="M0 0H300C250 60 220 90 160 140C100 190 60 200 0 270Z" fill="#8b6cff" opacity=".5"/></svg>
+  <svg style="right:-60px;bottom:-40px;width:min(40vw,700px)" viewBox="0 0 700 300"><path d="M700 0C650 40 600 20 540 80C470 150 380 120 300 190C230 250 100 230 0 300H700Z" fill="#7ca7ff" opacity=".4"/><path d="M700 80C640 110 590 100 520 160C450 220 330 210 250 300H700Z" fill="#a78bfa" opacity=".4"/></svg>
+  <svg style="left:-60px;bottom:-30px;width:min(38vw,680px)" viewBox="0 0 700 220"><path d="M0 60C80 20 180 60 280 90C400 130 500 100 700 220H0Z" fill="#b9a6ff" opacity=".4"/></svg>
+</div>
+
+<div class="wrap adm">
+<header class="adm-top"><a class="logo" href="#home" aria-label="Shubh home">
+      <svg width="48" height="40" viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#4fa0ff"/></linearGradient></defs><path d="M14 3 2 20l12 17h8L11 20 22 3Z" fill="url(#lg)"/><path d="M34 3l12 17-12 17h-8l11-17L26 3Z" fill="url(#lg)"/><path d="M27 6 20 34h-5L22 6Z" fill="#fff" opacity=".9"/></svg>
+      Shubh
+    </a><h1>Admin</h1><span class="sp"></span><a class="mini" href="/">View site</a><div class="theme" role="group" aria-label="Theme">
+    <button id="tLight" aria-label="Light theme" aria-pressed="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="6" fill="#ffc83d"/><g stroke="#ffb020" stroke-width="2.6" stroke-linecap="round"><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2 2M23.2 23.2l2 2M25.2 6.8l-2 2M8.8 23.2l-2 2"/></g></svg></button>
+    <button id="tDark" aria-label="Dark theme" aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M22 4a12 12 0 1 0 6 20A10 10 0 0 1 22 4Z" fill="#2b1f6b" stroke="#6a4fe0" stroke-width="1.5"/></svg></button>
+  </div></header>
+
+<section id="connect" class="panel narrow wide" hidden><h2 style="margin-top:0">Connect your GitHub repository</h2>
+<p class="muted">Your tools are saved as files in your GitHub repo and Cloudflare publishes them automatically. No database or storage to set up. You only do this once on each browser.</p>
+<ol class="steps">
+<li>Open <a class="link" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a></li>
+<li>Name it <b>Portfolio admin</b>. Under <b>Repository access</b> choose <b>Only select repositories</b> and pick your portfolio repo.</li>
+<li>Under <b>Permissions → Repository permissions</b> set <b>Contents</b> to <b>Read and write</b>, then create the token and copy it.</li>
+<li>Fill in the form below.</li></ol>
+<form id="connectForm">
+<div class="two"><div class="field"><label for="c_repo">Repository</label><input id="c_repo" type="text" placeholder="your-name/your-repo" autocomplete="off" required><small>Example: shubh/website</small></div><div class="field"><label for="c_branch">Branch</label><input id="c_branch" type="text" value="main" autocomplete="off" required></div></div>
+<div class="field"><label for="c_token">Access token</label><input id="c_token" type="password" placeholder="github_pat_..." autocomplete="off" required><small>Saved only in this browser. It can change this one repo and nothing else.</small></div>
+<p class="err" id="connectMsg" role="alert"></p><button class="btn primary" type="submit">Connect</button></form></section>
+
+<div id="app" hidden>
+<div class="stats" id="stats"></div>
+<div class="tabs" role="tablist"><button data-tab="tools" type="button">Tools</button><button data-tab="add" type="button">Add tool</button><button data-tab="skills" type="button">Skills</button><button data-tab="settings" type="button">Settings</button><button data-tab="conn" type="button">Connection</button></div>
+
+<section id="tab-tools" class="tabpane panel" hidden><div id="toolRows"></div>
+<p class="muted" style="margin:16px 0 0">Changes are saved to GitHub straight away. Your live site updates about a minute later, once Cloudflare finishes publishing.</p></section>
+
+<section id="tab-add" class="tabpane panel" hidden>
+<h2 id="formTitle" style="margin-top:0">Add a tool</h2>
+<form id="toolForm" novalidate>
+<div class="field"><span>How is the tool added?</span><div class="kinds">
+<button type="button" data-kind="zip" aria-pressed="true"><b>Upload a ZIP</b><span>Hosted on your site. The ZIP needs an index.html.</span></button>
+<button type="button" data-kind="zipurl" aria-pressed="false"><b>Import from a link</b><span>A public GitHub repo or direct .zip link.</span></button>
+<button type="button" data-kind="link" aria-pressed="false"><b>External link</b><span>The tool lives on another website.</span></button>
+<button type="button" data-kind="keep" id="keepKind" aria-pressed="false" hidden><b>Keep current files</b><span>Only change the details below.</span></button></div></div>
+
+<div class="field" id="fZip"><span>ZIP file (up to 25 MB)</span><div class="drop" id="drop"><input type="file" id="zipFile" accept=".zip,application/zip" aria-label="ZIP file"><span id="dropName">Drop a .zip here or click to choose</span></div></div>
+<div class="field" id="fUrl" hidden><label for="url" id="urlLabel">Link</label><input id="url" type="url" placeholder="https://"><small id="urlHelp"></small></div>
+
+<div class="two"><div class="field"><label for="name">Name</label><input id="name" type="text" maxlength="80" autocomplete="off"></div><div class="field"><label for="category">Category</label><input id="category" type="text" maxlength="30" list="catlist" placeholder="Tools"><datalist id="catlist"></datalist></div></div>
+<div class="field"><label for="description">Description</label><textarea id="description" maxlength="400" placeholder="What does it do?"></textarea></div>
+<div class="field"><label for="tags">Tags</label><input id="tags" type="text" placeholder="calculator, offline, javascript"><small>Separate with commas. Up to 8.</small></div>
+<div class="field"><span>Thumbnail (optional)</span><div class="file-btn"><input type="file" id="thumbFile" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" aria-label="Thumbnail image"></div><small>PNG, JPG, WebP, GIF or AVIF, up to 2 MB. Without one, a colored card is used.</small></div>
+
+<div class="checks">
+<label class="check"><input type="checkbox" id="published" checked><span>Published<small>Visible on the Tools page</small></span></label>
+<label class="check"><input type="checkbox" id="featured"><span>Featured<small>Shown first</small></span></label>
+<label class="check" id="fEmbed" hidden><input type="checkbox" id="embed"><span>Show inside my site<small>Only works if the other site allows it</small></span></label>
+<label class="check" id="fRemoveThumb" hidden><input type="checkbox" id="removeThumb"><span>Remove thumbnail</span></label>
+</div>
+<div class="warn" id="fWarn" style="margin-top:20px">Hosted tools run in a sandbox so uploaded code cannot reach this admin panel. A sandboxed tool cannot use localStorage or cookies.</div>
+
+<div class="prog" id="prog" hidden><div class="bar"><i></i></div><small id="progLabel"></small></div>
+<div class="actions"><button class="btn primary" id="submitBtn" type="submit">Add tool</button><button class="btn ghost" id="cancelEdit" type="button" hidden>Cancel</button></div>
+</form></section>
+
+<section id="tab-skills" class="tabpane panel" hidden><h2 style="margin-top:0">Skills</h2>
+<form id="skillForm" class="skill-add"><input name="grp" placeholder="Group (Frontend)" list="grplist" maxlength="30" required aria-label="Group"><input name="name" placeholder="Skill (React)" maxlength="40" required aria-label="Skill name"><input name="level" placeholder="Level (Advanced)" maxlength="20" aria-label="Level"><input name="pct" type="number" min="0" max="100" value="70" aria-label="Percent"><button class="btn primary" type="submit" style="height:46px;padding:0 22px">Add</button></form><datalist id="grplist"></datalist>
+<div id="skillRows"></div>
+<div class="actions"><button class="btn primary" id="saveSkills" type="button">Save skills</button><small class="muted" id="skillNote"></small></div></section>
+
+<section id="tab-settings" class="tabpane panel" hidden><h2 style="margin-top:0">Site settings</h2>
+<form id="settingsForm"><div class="two"><div class="field"><label for="s_github">GitHub link</label><input id="s_github" type="url" placeholder="https://github.com/you"></div><div class="field"><label for="s_telegram">Telegram link</label><input id="s_telegram" type="url" placeholder="https://t.me/you"></div></div>
+<div class="field"><label for="s_bio">About text</label><textarea id="s_bio" style="min-height:160px"></textarea><small>Leave a blank line between paragraphs.</small></div>
+<div class="field"><label for="s_contact_intro">Contact page intro</label><textarea id="s_contact_intro"></textarea></div>
+<div class="actions"><button class="btn primary" type="submit">Save settings</button></div></form></section>
+
+<section id="tab-conn" class="tabpane panel" hidden><h2 style="margin-top:0">Connection</h2>
+<p class="muted" id="connInfo"></p>
+<p class="muted">Everything you add lives in your repo (<code class="k">public/tools</code> and <code class="k">public/data</code>), so GitHub is your backup and every change can be undone from the commit history.</p>
+<div class="actions"><button class="btn ghost" id="disconnect" type="button">Disconnect this browser</button></div></section>
+</div></div>
+<script src="/app.js"></script><script src="/admin.js"></script></body></html>
