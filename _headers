@@ -1,0 +1,7 @@
+# Tools you upload run inside a sandbox: they cannot read this site's storage or your admin token.
+/tools/*
+  Content-Security-Policy: sandbox allow-scripts allow-forms allow-popups allow-modals allow-pointer-lock allow-downloads
+  X-Content-Type-Options: nosniff
+  Access-Control-Allow-Origin: *
+/data/*
+  Cache-Control: no-cache
