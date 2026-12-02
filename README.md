@@ -1,51 +1,49 @@
-# Shubh portfolio (Cloudflare Workers)
+# Shubh portfolio
 
-A portfolio site with a real admin panel. You can add tools by **uploading a ZIP**, **importing a ZIP or GitHub repo from a link**, or **linking to a tool hosted elsewhere**. Everything on the Tools, Skills, About and Contact pages comes from a database, so nothing is fake or hard-coded.
+A static portfolio site for Cloudflare Workers. **No database, no storage bucket, no secrets.** The admin page at `/admin` saves your tools, skills and settings straight into this GitHub repo, and Cloudflare publishes each change automatically.
 
-## What is where
+## Put it online (one time)
 
-| Path | What it does |
+1. Replace the files in your GitHub repo with the contents of this folder (the `public` folder, `wrangler.jsonc` and this file).
+2. Cloudflare redeploys by itself. Your site is live.
+   - `"name"` in `wrangler.jsonc` must match your Worker's name (it is `website`).
+   - Build command: leave empty. Deploy command: `npx wrangler deploy`.
+
+## Connect the admin (one time per browser)
+
+1. Open `https://YOUR-SITE.workers.dev/admin`.
+2. Create a GitHub token at <https://github.com/settings/personal-access-tokens/new>:
+   - **Repository access**: Only select repositories, then pick this repo.
+   - **Permissions > Repository permissions > Contents**: Read and write.
+3. Back in the admin, enter `your-name/your-repo`, the branch (usually `main`) and the token, then press **Connect**.
+
+The token stays in that browser only and can change this one repo and nothing else. **Disconnect** removes it.
+
+## Adding tools
+
+- **Upload a ZIP**: any static web tool (HTML, JS, CSS, images, wasm). It needs an `index.html`. A top-level folder is removed automatically, so a GitHub "Download ZIP" works as it is. Limits: 25 MB ZIP, 1000 files, 80 MB unpacked.
+- **Import from a link**: a public GitHub repo link or a direct `.zip` link. The ZIP is downloaded in your browser, then saved into the repo. Some sites block that download; if so, save the ZIP and upload it.
+- **External link**: for tools that live on another site. Optionally show it inside a frame on your site (works only if that site allows framing).
+
+Each tool has a category, tags, optional thumbnail, **Live / Draft** switch and **Featured**. **Edit** changes details or replaces the files. **Delete** removes the files from the repo (they stay in GitHub history).
+
+Everything is saved as a commit, so changes appear on the live site about a minute later, and any change can be undone from GitHub.
+
+## Where things are stored
+
+| Path | What it holds |
 | --- | --- |
-| `public/` | The website (HTML, CSS, JS). Served as static assets. |
-| `src/worker.js` | Backend: API, login, ZIP unpacking, serving uploaded tools. No dependencies. |
-| `wrangler.jsonc` | Worker config. Binds a **D1** database (`DB`) and an **R2** bucket (`BUCKET`). |
-| `test/` | `npm test` runs 40 checks against the backend with in-memory D1 and R2. |
+| `public/tools/<name>/` | Files of each uploaded tool |
+| `public/thumbs/` | Tool thumbnails |
+| `public/data/tools.json` | The tool list |
+| `public/data/site.json` | Skills, GitHub and Telegram links, About text |
+| `public/_headers` | Runs uploaded tools in a sandbox |
 
-## Deploy (Git-connected Workers)
+You can also edit these files by hand on GitHub.
 
-1. Push this folder to your GitHub repo (replace the old files) and let Workers Builds redeploy. The build command is empty and the deploy command is `npx wrangler deploy`.
-2. Wrangler (4.45 or newer) creates the **D1 database** and **R2 bucket** from `wrangler.jsonc` on the first deploy. If your build log says it could not, create them yourself:
-   - Cloudflare dashboard > Storage & databases > **D1** > Create database, name it `shubh-portfolio-db`, then add its `"database_id": "..."` to the `d1_databases` entry.
-   - Storage & databases > **R2** > Create bucket named `shubh-portfolio-files`.
-   - R2 needs to be enabled on your account once (it has a free tier).
-3. Open your Worker > **Settings > Variables and Secrets** > add a **Secret** named `ADMIN_PASSWORD` with a long password. Optional: add `SESSION_SECRET` (any long random text) so changing the password does not matter for signing.
-4. Redeploy, then open `https://YOUR-WORKER.workers.dev/admin` and log in.
+## Safety
 
-Database tables are created automatically on the first request.
-
-## Using the admin panel (`/admin`)
-
-- **Add tool > Upload a ZIP**: any static web tool (HTML, JS, CSS, images, wasm). The ZIP must contain an `index.html`. A top-level folder is stripped automatically, so a GitHub "Download ZIP" works as is. Limits: 25 MB ZIP, 1000 files, 80 MB unpacked.
-- **Add tool > Import from a link**: paste a public GitHub repo link (`https://github.com/you/repo`, or a `/tree/branch` link) or any direct `.zip` URL. It is downloaded once and hosted from your R2 bucket.
-- **Add tool > External link**: for tools living on another site. Tick "Show inside my site" to open it in a frame (only works if that site allows framing).
-- Each tool has a category, tags, optional thumbnail, **Live / Draft** switch, **Featured**, and a real open counter.
-- **Edit** lets you change details or replace the files with a new ZIP. **Delete** removes the files from R2 too.
-- **Skills**, **Settings** (GitHub link, Telegram link, About text, Contact intro) and **Backup** (JSON export) are in the other tabs.
-
-Hosted tools open at `/t/<tool-name>/` and in a viewer at `/tool?t=<tool-name>`.
-
-## Security notes
-
-- Login uses a signed, `HttpOnly`, `Secure`, `SameSite=Strict` cookie that lasts 7 days. Write requests from other sites are rejected. Failed logins are slowed and limited.
-- Uploaded tools are treated as untrusted code. They are served with a CSP `sandbox` header, so they cannot read your cookies or call the admin API. The side effect: sandboxed tools cannot use `localStorage` or cookies. For code you wrote yourself, tick **Trusted tool** when editing it.
-- For extra protection add a Cloudflare **Access** policy or a rate limiting rule for `/admin` and `/api/login`.
-- Not supported: password-protected ZIPs and ZIP64 archives. Tools that need a server (Node, PHP, a database) cannot be hosted here, only static ones. Link to those with an external link.
-
-## Run locally
-
-```
-npm install
-npx wrangler dev          # real local D1 and R2; create .dev.vars with ADMIN_PASSWORD=your-password
-npm test                  # backend checks, no install needed beyond Node 22
-node --no-warnings test/dev-server.mjs   # quick preview with in-memory data, password: s3cret-pass
-```
+- Uploaded tools run in a sandbox (`Content-Security-Policy: sandbox`), so they cannot read your admin token or touch this site. Side effect: a sandboxed tool cannot use `localStorage` or cookies.
+- Only static tools can be hosted (no Node, PHP or databases). Use an external link for those.
+- Anyone can open `/admin`, but it does nothing without your token. Keep the token private; revoke it any time at github.com/settings/personal-access-tokens.
+- The repo must be where Cloudflare deploys from; a private repo works fine.
